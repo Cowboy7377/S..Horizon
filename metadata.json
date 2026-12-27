@@ -1,0 +1,6 @@
+{
+  "name": "MaceHorizon — SpearedHorizon V2",
+  "description": "A 24/7 Minecraft Java Edition survival server featuring overhauled terrain, massive structures, and expanded loot across all three dimensions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

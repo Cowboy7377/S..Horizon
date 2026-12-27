@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #050506;
+  --color-obsidian: #09090b;
+  --color-charcoal: #111114;
+  --color-crimson-bright: #ff2436;
+  --color-crimson-core: #ef4444;
+  --color-crimson-deep: #7f1d1d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050506;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #050506;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(220, 38, 38, 0.16), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 92% 28%, rgba(127, 29, 29, 0.14), transparent 55%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Sleek pitch-black glass panels with subtle bright-red hairline borders */
+.sh-surface,
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 13, 14, 0.9) 0%, rgba(7, 7, 9, 0.96) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  backdrop-filter: blur(16px);
+}
+
+.sh-surface-hover {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-surface-hover:hover {
+  border-color: rgba(255, 36, 54, 0.58);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(239, 68, 68, 0.18);
+}
+
+/* Sleek crimson gradient display headline */
+.text-crimson-gradient,
+.text-teal-gradient {
+  background: linear-gradient(135deg, #fecaca 0%, #ef4444 48%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.voxel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(239, 68, 68, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
